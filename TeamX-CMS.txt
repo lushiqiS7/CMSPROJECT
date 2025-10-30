@@ -1,0 +1,3 @@
+1001|Alice Johnson|Computer Science|85.50
+1002|Robert Smith|Information Systems|79.50
+1003|Carol Lee|Software Engineering|90.00

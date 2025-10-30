@@ -1,0 +1,46 @@
+CMS Test Cases
+
+1) OPEN existing file
+ - Command: OPEN TeamX-CMS.txt
+ - Expect: Opened 'TeamX-CMS.txt' with 3 records.
+
+2) SHOW ALL (unsorted)
+ - Command: SHOW ALL
+ - Expect: 3 records printed in file order.
+
+3) SHOW ALL SORT BY MARK DESC
+ - Command: SHOW ALL SORT BY MARK DESC
+ - Expect: Students printed in descending mark order (Carol, Alice, Bob).
+
+4) INSERT duplicate ID
+ - Command: INSERT (enter ID 1001)
+ - Expect: Error: ID 1001 already exists.
+
+5) INSERT new student
+ - Command: INSERT (enter ID 1010, name, programme, mark)
+ - Expect: Inserted student 1010.
+
+6) QUERY existing and non-existing
+ - QUERY 1002 -> shows Bob
+ - QUERY 9999 -> 'not found'
+
+7) UPDATE existing
+ - UPDATE 1002 -> change mark and name -> Verify updated via QUERY
+
+8) DELETE with cancel and confirm
+ - DELETE 1010 -> when prompted, type 'no' -> cancelled
+ - DELETE 1010 -> answer 'yes' -> deleted
+
+9) SAVE and persistence
+ - SAVE
+ - Exit and re-open file -> INSERTed records should persist.
+
+10) STATS
+ - Command: STATS -> prints total, average, highest, lowest
+
+11) SHOW TOP N
+ - SHOW TOP 2 -> prints top 2 students by mark
+
+Edge cases
+ - Try SAVE without opened file -> error message
+ - Try OPEN non-existent file -> error message
